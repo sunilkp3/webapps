@@ -9,7 +9,7 @@ todayDateEl.textContent = new Date().toLocaleDateString("en-IN", {
   day: "numeric"
 });
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC0qLTK6wJ4EKK9XOUR01dL2Uze1QcQvGTN3YRO-j0pTsm9xZ-OO0qma2RfIwrRrld/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuVazUH4TDrst5ywM_RSuacdlsgzEyKMrjBDIn-BTBSYjrQgUdgcrlgREqw6MRnEiN/exec";
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
