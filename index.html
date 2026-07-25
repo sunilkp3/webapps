@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>CareHub</h1>
+          <p>Clinic Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#">Dashboard</a>
+        <a class="nav-item" href="#booking">New Booking</a>
+        <a class="nav-item" href="#appointments">Appointments</a>
+        <a class="nav-item" href="#settings">Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>Today</h3>
+        <p id="todayDate"></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>Welcome back, Sunil</h2>
+          <p>Manage appointments and patient bookings.</p>
+        </div>
+        <div class="status-pill">Live</div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Today’s Appointments</span>
+          <strong id="statTotal">24</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending</span>
+          <strong id="statPending">7</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong id="statCompleted">17</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Revenue</span>
+          <strong>₹18,400</strong>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel" id="booking">
+          <div class="panel-header">
+            <h3>New Appointment</h3>
+            <p>Register a patient and send confirmation automatically.</p>
+          </div>
+
+          <form id="bookingForm" class="form-grid">
+            <div class="field">
+              <label>Patient Name</label>
+              <input type="text" name="patientName" required />
+            </div>
+
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" name="phone" required />
+            </div>
+
+            <div class="field">
+              <label>Email</label>
+              <input type="email" name="email" required />
+            </div>
+
+            <div class="field">
+              <label>Doctor / Service</label>
+              <select name="service" required>
+                <option value="">Select service</option>
+                <option>General Consultation</option>
+                <option>Dental Checkup</option>
+                <option>Dermatology</option>
+                <option>Pediatrics</option>
+                <option>Lab Tests</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Date</label>
+              <input type="date" name="date" required />
+            </div>
+
+            <div class="field">
+              <label>Time</label>
+              <input type="time" name="time" required />
+            </div>
+
+            <div class="field full">
+              <label>Notes</label>
+              <textarea name="notes" rows="4" placeholder="Symptoms, special requests, etc."></textarea>
+            </div>
+
+            <div class="actions full">
+              <button type="submit">Book Appointment</button>
+              <span id="formMsg"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" id="appointments">
+          <div class="panel-header">
+            <h3>Recent Appointments</h3>
+            <p>Latest bookings fetched from the system.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsTable">
+                <tr>
+                  <td>Rahul</td>
+                  <td>General Consultation</td>
+                  <td>2026-07-25</td>
+                  <td>10:30</td>
+                  <td><span class="badge pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>Priya</td>
+                  <td>Dermatology</td>
+                  <td>2026-07-25</td>
+                  <td>11:00</td>
+                  <td><span class="badge done">Confirmed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
