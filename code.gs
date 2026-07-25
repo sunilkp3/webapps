@@ -1,23 +1,36 @@
+const SPREADSHEET_ID = "https://docs.google.com/spreadsheets/d/1TwStHbF7KCiZ3pHpTZTuzqmo5BZqlWp38iA7sjBX_Ts/edit?gid=0#gid=0";
 const SHEET_NAME = "Appointments";
 
-function doGet() {
-  return HtmlService.createHtmlOutput("Clinic booking backend is live.");
-}
-
 function doPost(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);  // explicit file
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
 
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Timestamp", "Patient Name", "Phone", "Email", "Service", "Date", "Time", "Notes", "Status"]);
+    sheet.appendRow([
+      "Timestamp",
+      "Patient Name",
+      "Phone",
+      "Email",
+      "Service",
+      "Date",
+      "Time",
+      "Notes",
+      "Status"
+    ]);
   }
 
   let data = {};
   try {
-    data = e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    data = e.postData && e.postData.contents
+      ? JSON.parse(e.postData.contents)
+      : {};
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ success: false, error: "Invalid JSON" }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(
+      JSON.stringify({ success: false, error: "Invalid JSON" })
+    ).setMimeType(ContentService.MimeType.JSON);
   }
 
   const timestamp = new Date();
@@ -55,6 +68,7 @@ function doPost(e) {
     });
   }
 
-  return ContentService.createTextOutput(JSON.stringify({ success: true }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(
+    JSON.stringify({ success: true })
+  ).setMimeType(ContentService.MimeType.JSON);
 }
